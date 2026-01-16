@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভার্সিটি ইনফো</title>
+</head>
+<body>
+    <h1>নোটিশ বোর্ড</h1>
+    <div id="notice-box">লোড হচ্ছে...</div>
+
+    <script>
+        // ব্যাকএন্ড থেকে ডাটা আনা
+        fetch('/api/info')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('notice-box').innerText = data.notice;
+            })
+            .catch(err => console.error(err));
+    </script>
+</body>
+</html>
